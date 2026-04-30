@@ -1,0 +1,105 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-family-serif: 'Playfair Display', Georgia, serif;
+  --font-family-sans: Inter, system-ui, sans-serif;
+
+  --color-sage-50: #f4f7f4;
+  --color-sage-100: #e6ece6;
+  --color-sage-200: #cddace;
+  --color-sage-300: #a8bfaa;
+  --color-sage-400: #7d9e80;
+  --color-sage-500: #5c7f60;
+  --color-sage-600: #47654a;
+  --color-sage-700: #39513c;
+  --color-sage-800: #2f4231;
+  --color-sage-900: #273629;
+
+  --color-cream: #faf8f5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-stone-800, #292524);
+    font-family: var(--font-family-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-family-serif);
+  }
+}
+
+/* Page transitions */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+@layer components {
+  .btn-doctolib {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--color-sage-600);
+    color: white;
+    font-weight: 500;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    transition: background-color 0.2s;
+  }
+
+  .btn-doctolib:hover {
+    background-color: var(--color-sage-700);
+  }
+
+  .btn-doctolib:focus-visible {
+    outline: 2px solid var(--color-sage-500);
+    outline-offset: 2px;
+  }
+
+  .section-container {
+    max-width: 56rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .section-container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .section-container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  .section-title {
+    font-family: var(--font-family-serif);
+    font-size: 1.875rem;
+    font-weight: 600;
+    color: var(--color-stone-900, #1c1917);
+    margin-bottom: 1.5rem;
+  }
+}
